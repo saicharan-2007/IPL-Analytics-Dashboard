@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Analytics | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🏏</div>
+                <div>
+                    <h2>IPL<span>ANALYTICS</span></h2>
+                    <small>CRICKET INTELLIGENCE</small>
+                </div>
+            </div>
+
+            <p class="nav-heading">MENU</p>
+
+            <nav class="navigation">
+                <a href="#overview" class="nav-link active">▦ <span>Dashboard</span></a>
+                <a href="#batting" class="nav-link">◉ <span>Batting</span></a>
+                <a href="#bowling" class="nav-link">◈ <span>Bowling</span></a>
+                <a href="#teams" class="nav-link">♛ <span>Teams</span></a>
+                <a href="#records" class="nav-link">★ <span>Records</span></a>
+                <a href="#ipl-records" class="nav-link">
+                    <span>★</span>
+                    <span>IPL Records</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="live-dot"></div>
+                <span>IPL DATA • 2008–2024</span>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">IPL ANALYTICS / OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="filter-group">
+
+                    <div class="season-filter">
+                        <label for="seasonFilter">SEASON</label>
+                        <select id="seasonFilter">
+                            <option value="all">All Seasons</option>
+                        </select>
+                    </div>
+
+                    <div class="season-filter">
+                        <label for="teamFilter">TEAM</label>
+                        <select id="teamFilter">
+                            <option value="all">All Teams</option>
+                        </select>
+                    </div>
+                    <button id="resetFilters" class="reset-btn">
+                        Reset Filters
+                    </button>
+
+                </div>
+                <div class="filter-status" id="filterStatus">
+                    Showing all IPL statistics
+                </div>
+            </header>
+
+
+            <!-- HERO SECTION -->
+            <section class="hero-banner" id="overview">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        <span class="hero-live-dot"></span>
+                        THE ULTIMATE IPL ANALYTICS EXPERIENCE
+                    </div>
+
+                    <h2>
+                        Every Season.<br>
+                        Every Legend.<br>
+                        <span>Every Boundary.</span>
+                    </h2>
+
+                    <p>
+                        Dive into 17 seasons of IPL cricket.
+                        Explore team performances, legendary players,
+                        match statistics and the stories behind the numbers.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#batting" class="hero-button">
+                            EXPLORE ANALYTICS
+                            <span>→</span>
+                        </a>
+
+                        <span class="hero-period">
+                            <strong>2008 — 2024</strong>
+                            <small>IPL DATA COVERAGE</small>
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="hero-graphic">
+
+                    <div class="hero-circle"></div>
+
+                    <div class="hero-ball">🏏</div>
+
+                    <div class="hero-season">
+                        <span>17</span>
+                        <small>SEASONS</small>
+                    </div>
+
+                    <div class="hero-decoration hero-decoration-one"></div>
+                    <div class="hero-decoration hero-decoration-two"></div>
+
+                </div>
+
+            </section>
+
+
+
+
+
+
+            <!-- STATISTICS -->
+            <section class="section-block">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">THE BIG NUMBERS</p>
+                        <h2>IPL At A Glance</h2>
+                    </div>
+                    <span class="section-note">COMPLETE DATASET</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card orange-card">
+                        <div class="stat-top">
+                            <span>Total Matches</span>
+                            <span class="stat-icon">🏆</span>
+                        </div>
+                        <h3 id="totalMatches">{{ "{:,}".format(matches_count) }}</h3>
+                        <p>Matches recorded</p>
+                    </div>
+
+                    <div class="stat-card blue-card">
+                        <div class="stat-top">
+                            <span>Total Deliveries</span>
+                            <span class="stat-icon">🏏</span>
+                        </div>
+                        <h3 id="totalDeliveries">{{ "{:,}".format(deliveries_count) }}</h3>
+                        <p>Balls and extras recorded</p>
+                    </div>
+
+                    <div class="stat-card purple-card">
+                        <div class="stat-top">
+                            <span>Seasons Covered</span>
+                            <span class="stat-icon">📅</span>
+                        </div>
+                        <h3 id="totalSeasons">17</h3>
+                        <p>2008 to 2024</p>
+                    </div>
+
+                    <div class="stat-card green-card">
+                        <div class="stat-top">
+                            <span>Total Runs</span>
+                            <span class="stat-icon">🔥</span>
+                        </div>
+                        <h3 id="totalRuns">0</h3>
+                        <p>Runs scored in IPL</p>
+                    </div>
+
+                    <div class="stat-card orange-card">
+                        <div class="stat-top">
+                            <span>Total Wickets</span>
+                            <span class="stat-icon">🎯</span>
+                        </div>
+                        <h3 id="totalWickets">0</h3>
+                        <p>Credited dismissals</p>
+                    </div>
+
+                    <div class="stat-card blue-card">
+                        <div class="stat-top">
+                            <span>Participating Teams</span>
+                            <span class="stat-icon">🏟️</span>
+                        </div>
+                        <h3 id="totalTeams">0</h3>
+                        <p>Franchises across IPL history</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ANALYTICS PREVIEW -->
+            <section class="section-block" id="batting">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MATCH INSIGHTS</p>
+                        <h2>Explore The Analytics</h2>
+                    </div>
+                    <span class="section-note">DATA VISUALIZATION</span>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card large-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Matches Per Season</h3>
+                                <p>Distribution across IPL seasons</p>
+                            </div>
+                            <span class="chart-icon">▥</span>
+                        </div>
+                        <div class="chart-placeholder">
+                            <span>CHART WILL APPEAR HERE</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Top Run Scorers</h3>
+                                <p>Leading batsmen in IPL history</p>
+                            </div>
+                            <span class="chart-icon">◈</span>
+                        </div>
+                        <div class="chart-placeholder">
+                            <span>CHART WILL APPEAR HERE</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card" id="teams">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Most Successful Teams</h3>
+                                <p>Matches won by each franchise</p>
+                            </div>
+                            <span class="chart-icon">♛</span>
+                        </div>
+                        <div class="chart-placeholder">
+                            <span>CHART WILL APPEAR HERE</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card" id="bowling">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Top Wicket Takers</h3>
+                                <p>Leading bowlers in IPL history</p>
+                            </div>
+                            <span class="chart-icon">◎</span>
+                        </div>
+                        <div class="chart-placeholder">
+                            <span>CHART WILL APPEAR HERE</span>
+                        </div>
+                    </div>
+
+
+                    <div class="analytics-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Toss Decisions</h3>
+                                <p>Bat first or field first?</p>
+                            </div>
+                            <span class="chart-icon">🪙</span>
+                        </div>
+
+                        <div class="chart-placeholder">
+                            <span>CHART WILL APPEAR HERE</span>
+                        </div>
+                    </div>
+
+
+                    <div class="analytics-card" id="records">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Player of the Match Leaders</h3>
+                                <p>Players with the most match awards</p>
+                            </div>
+                            <span class="chart-icon">★</span>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="playerAwardsChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- IPL RECORDS SECTION -->
+            <section class="section-block" id="ipl-records">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">LEGENDARY PERFORMANCES</p>
+                        <h2>IPL All-Time Records</h2>
+                    </div>
+                    <span class="section-note">RECORD BREAKERS</span>
+                </div>
+                <p class="records-note">
+                    Based on IPL statistics from the 2008–2024 seasons.
+                </p>
+                <div class="records-grid">
+
+                    <div class="record-card">
+                        <span class="record-icon">🏏</span>
+                        <p>HIGHEST INDIVIDUAL SCORE</p>
+                        <h3>175*</h3>
+                        <span>Chris Gayle</span>
+                    </div>
+
+                    <div class="record-card">
+                        <span class="record-icon">🔥</span>
+                        <p>MOST CAREER RUNS</p>
+                        <h3>8,014</h3>
+                        <span>Virat Kohli</span>
+                    </div>
+
+                    <div class="record-card">
+                        <span class="record-icon">🎯</span>
+                        <p>MOST CAREER WICKETS</p>
+                        <h3>205</h3>
+                        <span>Yuzvendra Chahal</span>
+                    </div>
+
+                    <div class="record-card">
+                        <span class="record-icon">🏆</span>
+                        <p>MOST MATCH AWARDS</p>
+                        <h3>25</h3>
+                        <span>AB de Villiers</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <footer class="footer">
+                <p>IPL ANALYTICS © 2026</p>
+                <p>BUILT WITH DATA • POWERED BY CRICKET</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
